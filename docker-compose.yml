@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: relasto_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env.example
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=django-insecure-local-dev-development-key-998877
+    restart: unless-stopped
